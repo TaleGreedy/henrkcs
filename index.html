@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111111">
+<meta name="description" content="Henrk — Counter-Strike 2 player profile, settings and gear.">
+<title>Henrk — CS2 Player Profile</title>
+<style>
+:root{--bg:#f4f4f2;--panel:#fff;--ink:#111;--muted:#777;--line:#e5e5e2;--soft:#f7f7f5;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.wrap{max-width:1120px;margin:auto;padding:0 24px}
+header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);position:sticky;top:0;z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;width:100%}.brand{font-weight:950;letter-spacing:-1.5px;font-size:22px}.brand span{color:#888}.navlinks{display:flex;gap:25px;color:#666;font-size:12px;font-weight:800;letter-spacing:.5px}.navlinks a:hover{color:#000}
+.hero{padding:48px 0 30px}.hero-card{background:#111;color:#fff;border-radius:26px;padding:34px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;position:relative;overflow:hidden}.hero-card:after{content:"H";position:absolute;font-size:300px;font-weight:950;line-height:1;right:150px;top:-86px;color:rgba(255,255,255,.035);pointer-events:none}
+.kicker,.eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#999;font-weight:850}.identity{display:flex;gap:20px;align-items:center;margin-top:14px}.avatar{width:76px;height:76px;border:1px solid #555;border-radius:20px;display:grid;place-items:center;font-size:37px;font-weight:950;background:#202020}.name{font-size:clamp(36px,6vw,58px);letter-spacing:-3px;line-height:1;font-weight:950;margin:0}.subtitle{color:#aaa;margin-top:8px;font-size:13px}.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.tag{border:1px solid #444;color:#ddd;padding:6px 10px;border-radius:999px;font-size:10px;font-weight:800}.hero-side{text-align:right;z-index:1}.country{font-size:12px;color:#bbb}.hero-description{font-size:12px;color:#aaa;max-width:230px;margin-top:9px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px}.stat label{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1.2px;font-weight:850}.stat strong{display:block;font-size:24px;letter-spacing:-1px;margin-top:5px}.stat small{color:#888;font-size:11px}
+section{padding:29px 0 8px}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:15px}.section-title{font-size:24px;letter-spacing:-1px;margin:3px 0 0;font-weight:950}.section-note{color:#888;font-size:11px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;min-width:0}.card h3{font-size:14px;margin:0 0 13px;letter-spacing:-.2px}.rows{display:flex;flex-direction:column}.data-row{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid #eee;font-size:13px}.data-row:last-child{border:0}.data-row span:first-child{color:#777}.data-row strong{text-align:right;font-weight:800;overflow-wrap:anywhere}.empty{color:#999;font-size:12px;padding:8px 0}
+.gear{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.gear-item{border:1px solid var(--line);background:#fafaf9;border-radius:13px;padding:14px;min-width:0}.gear-item .type{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#888;font-weight:850}.gear-item strong{display:block;margin-top:5px;font-size:13px;overflow-wrap:anywhere}.gear-item small{color:#888;font-size:11px}
+.note{background:#f8f8f6;border:1px dashed #d5d5d0;padding:13px 15px;border-radius:12px;color:#666;font-size:12px;margin-top:12px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.btn{border:1px solid #d8d8d4;background:#fff;color:#111;border-radius:10px;padding:10px 13px;font-weight:850;font-size:12px}.btn:hover{background:#f0f0ed}.btn.dark{background:#111;color:#fff;border-color:#111}.btn.danger{color:#a22;border-color:#e7caca}.feedback{font-size:11px;color:#777;align-self:center}
+.editor{display:none;background:#fff;border:1px solid var(--line);padding:20px;border-radius:16px;margin-top:14px}.editor.open{display:block}.editor-intro{font-size:12px;color:#666;margin:0 0 15px}.editor h3{margin:20px 0 8px;font-size:13px}.editor h3:first-child{margin-top:0}.field-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.field label{display:block;font-size:10px;color:#777;font-weight:850;margin:0 0 4px;text-transform:uppercase;letter-spacing:.5px}.field input,.field textarea{width:100%;border:1px solid #ddd;background:#fff;padding:10px;border-radius:9px;font-size:13px;color:#111}.field textarea{min-height:75px;resize:vertical}.editor-list{display:flex;flex-direction:column;gap:8px}.edit-row{display:grid;grid-template-columns:1fr 1.5fr 1fr auto;gap:7px;align-items:center}.edit-row input{min-width:0;width:100%;padding:9px;border:1px solid #ddd;border-radius:8px;font-size:12px}.edit-row button{border:1px solid #e5caca;background:#fff7f7;color:#a22;border-radius:8px;padding:8px 10px}.subtle{color:#888;font-size:11px}.crosshair-code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;background:#f4f4f2;border-radius:9px;padding:12px;font-size:12px;margin-top:10px;min-height:40px}.crosshair-preview{width:70px;height:70px;border-radius:12px;background:#171717;display:grid;place-items:center;margin-top:10px}.crosshair-preview span{color:#8cff00;font-size:28px;font-weight:400}
+footer{margin-top:48px;border-top:1px solid var(--line);padding:24px 0 38px;color:#888;font-size:11px;display:flex;justify-content:space-between;gap:15px}
+@media(max-width:700px){.wrap{padding:0 16px}.navlinks{gap:12px;font-size:10px}.hero{padding-top:24px}.hero-card{grid-template-columns:1fr;padding:24px}.hero-side{text-align:left}.hero-card:after{right:-15px;top:20px;font-size:220px}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.gear{grid-template-columns:1fr 1fr}.name{letter-spacing:-2px}footer{flex-direction:column}.section-title{font-size:22px}.edit-row{grid-template-columns:1fr 1fr}.edit-row button{grid-column:2;justify-self:end}}
+@media(max-width:390px){.navlinks a:nth-child(3){display:none}.gear{grid-template-columns:1fr}.identity{gap:13px}.avatar{width:62px;height:62px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#">HENRK<span>.</span></a><nav class="navlinks"><a href="#settings">SETTINGS</a><a href="#gear">GEAR</a><a href="#pc">PC</a><a href="#competitive">PROFILE</a></nav></div></header>
+<main class="wrap">
+  <div class="hero">
+    <div class="hero-card">
+      <div><div class="kicker">Counter-Strike 2 · Player profile</div>
+        <div class="identity"><div class="avatar" id="avatar">H</div><div><h1 class="name" id="playerName">Henrk</h1><div class="subtitle" id="playerSubtitle">Brazil 🇧🇷 · Rifler / Entry</div></div></div>
+        <div class="tags" id="profileTags"><span class="tag">COUNTER-STRIKE 2</span><span class="tag">RIFLER</span><span class="tag">BRAZIL</span></div>
+      </div>
+      <div class="hero-side"><div class="country" id="heroLocation">BR · COMPETITIVE PLAYER</div><div class="hero-description" id="heroBio">Focused on improvement, consistency and competitive CS2.</div></div>
+    </div>
+    <div class="stats" id="quickStats"></div>
+  </div>
+
+  <section id="settings"><div class="section-head"><div><div class="eyebrow">In-game configuration</div><h2 class="section-title">Player settings</h2></div><div class="section-note">Counter-Strike 2</div></div><div class="grid" id="settingsGrid"></div></section>
+  <section id="gear"><div class="section-head"><div><div class="eyebrow">Hardware</div><h2 class="section-title">Gaming gear</h2></div><div class="section-note">Current setup</div></div><div class="card"><div class="gear" id="gearGrid"></div></div></section>
+  <section id="pc"><div class="section-head"><div><div class="eyebrow">Computer</div><h2 class="section-title">PC specifications</h2></div><div class="section-note">System configuration</div></div><div class="grid" id="pcGrid"></div></section>
+  <section id="competitive"><div class="section-head"><div><div class="eyebrow">About the player</div><h2 class="section-title">Competitive profile</h2></div><div class="section-note">Player journey</div></div><div class="card"><div id="competitiveText" style="font-size:13px;color:#555">Independent Counter-Strike 2 player profile.</div><div class="actions" id="socialLinks"></div></div></section>
+
+  <section id="customize"><div class="section-head"><div><div class="eyebrow">Owner controls</div><h2 class="section-title">Customize your profile</h2></div><div class="section-note">Edit · save · export</div></div>
+    <div class="card"><p style="margin:0;color:#666;font-size:13px">Edite qualquer configuração, adicione ou remova periféricos, cadastre seu código de mira e atualize as peças do PC. As alterações são salvas neste navegador.</p>
+      <div class="actions"><button class="btn dark" id="toggleEditor">EDIT PROFILE</button><button class="btn" id="exportBtn">EXPORT PROFILE JSON</button><button class="btn" id="importBtn">IMPORT PROFILE JSON</button><input id="importFile" type="file" accept="application/json,.json" hidden><span class="feedback" id="globalFeedback"></span></div>
+      <div class="editor" id="editor">
+        <p class="editor-intro">Preencha os campos abaixo. Nas listas, você pode editar, adicionar e remover linhas. Clique em <b>Save changes</b> para aplicar.</p>
+        <h3>Profile</h3><div class="field-grid">
+          <div class="field"><label>Nickname</label><input data-profile="name"></div><div class="field"><label>País / localização</label><input data-profile="location"></div>
+          <div class="field"><label>Função / role</label><input data-profile="role"></div><div class="field"><label>Bio curta</label><input data-profile="bio"></div>
+          <div class="field"><label>Tags (separadas por vírgula)</label><input data-profile="tags"></div><div class="field"><label>Avatar (uma letra ou símbolo)</label><input data-profile="avatar"></div>
+        </div>
+        <h3>Quick stats (cards no topo)</h3><div id="statsEditor" class="editor-list"></div><div class="actions"><button class="btn" data-add="stats">+ Add stat</button></div>
+        <h3>Mouse & aim settings</h3><div id="mouseEditor" class="editor-list"></div><div class="actions"><button class="btn" data-add="mouse">+ Add setting</button></div>
+        <h3>Video & display settings</h3><div id="videoEditor" class="editor-list"></div><div class="actions"><button class="btn" data-add="video">+ Add setting</button></div>
+        <h3>Crosshair</h3><div class="field"><label>Crosshair share code</label><textarea data-crosshair="code" placeholder="Cole aqui seu código de mira do CS2"></textarea></div><div class="field" style="margin-top:9px"><label>Descrição (estilo, cor etc.)</label><input data-crosshair="description" placeholder="Ex.: verde, estática, pequena"></div>
+        <h3>Gameplay / misc settings</h3><div id="gameplayEditor" class="editor-list"></div><div class="actions"><button class="btn" data-add="gameplay">+ Add setting</button></div>
+        <h3>Gaming gear — periféricos</h3><div id="gearEditor" class="editor-list"></div><div class="actions"><button class="btn" data-add="gear">+ Add peripheral</button></div>
+        <h3>PC specifications</h3><div id="pcEditor" class="editor-list"></div><div class="actions"><button class="btn" data-add="pc">+ Add PC component</button></div>
+        <h3>Competitive profile</h3><div class="field"><label>Descrição / equipes / torneios (sem níveis)</label><textarea data-profile="competitiveBio"></textarea></div>
+        <div id="linksEditor" class="editor-list" style="margin-top:10px"></div><div class="actions"><button class="btn" data-add="links">+ Add social / competitive link</button></div>
+        <div class="actions"><button class="btn dark" id="saveBtn">SAVE CHANGES</button><button class="btn" id="resetBtn">RESET DEFAULTS</button></div>
+        <p class="subtle">Nota: o salvamento local é privado deste navegador. Use Export Profile JSON para levar suas alterações para outro computador ou para atualizar o arquivo publicado.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><span>© <span id="year"></span> HENRK. Independent CS2 player profile.</span><span>Built for the grind. · Not affiliated with Valve or FACEIT.</span></footer>
+<script>
+const DEFAULTS = {
+ profile:{name:"Henrk",location:"Brazil 🇧🇷",role:"Rifler / Entry",bio:"Focused on improvement, consistency and competitive CS2.",tags:["COUNTER-STRIKE 2","RIFLER","BRAZIL"],avatar:"H",competitiveBio:"Independent Counter-Strike 2 player profile. Team and tournament history can be added here."},
+ stats:[{label:"Mouse DPI",value:"400",note:"Polling rate: 1000 Hz"},{label:"In-game sens",value:"1.25",note:"eDPI: 500"},{label:"Resolution",value:"1440×1080",note:"4:3 stretched"},{label:"Refresh rate",value:"320 Hz",note:'Alienware · 25"'}],
+ settings:{mouse:[["DPI","400"],["Sensitivity","1.25"],["eDPI","500"],["Polling rate","1000 Hz"],["Zoom sensitivity","1.00"]],video:[["Resolution","1440 × 1080"],["Aspect ratio","4:3"],["Scaling","Stretched"],["Monitor","Alienware 25″"],["Refresh rate","320 Hz"]],crosshair:{code:"",description:"Not added yet"},gameplay:[["Role","Rifler / Entry"],["m_yaw","0.022"],["m_pitch","0.022"],["Zoom sensitivity","1.00"]]},
+ gear:[["Mouse","Logitech G Pro X Superlight 2","1000 Hz"],["Keyboard","Corsair K70 Pro TKL","Rapid Trigger"],["Headset","HyperX Cloud III","Wired"],["Mousepad","Titorion Poron Rigel Control","Control surface"],["Monitor",'Alienware 25"',"320 Hz"]],
+ pc:[["CPU","AMD Ryzen 7 5700X3D",""],["GPU","NVIDIA GeForce RTX 3070",""],["Motherboard","Gigabyte B550M AORUS ELITE",""],["RAM","16 GB DDR4",""],["Storage","Kingston NV3 1 TB",""],["Operating system","Windows 11 25H2 + AtlasOS",""]],
+ links:[]
+};
+let data=structuredClone(DEFAULTS);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function renderRows(items){if(!items.length)return '<div class="empty">No details added yet.</div>';return `<div class="rows">${items.map(([k,v])=>`<div class="data-row"><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`).join("")}</div>`}
+function renderCard(title,items,extra=""){return `<article class="card"><h3>${esc(title)}</h3>${renderRows(items)}${extra}</article>`}
+function render(){
+ const p=data.profile;$("#playerName").textContent=p.name||"Player";$("#avatar").textContent=p.avatar||"H";$("#playerSubtitle").textContent=(p.location||"")+(p.role?" · "+p.role:"");$("#heroLocation").textContent=(p.location||"").toUpperCase()+" · COMPETITIVE PLAYER";$("#heroBio").textContent=p.bio||"";
+ $("#profileTags").innerHTML=(p.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("");
+ $("#quickStats").innerHTML=data.stats.map(s=>`<div class="stat"><label>${esc(s.label)}</label><strong>${esc(s.value)}</strong><small>${esc(s.note)}</small></div>`).join("");
+ const cross=data.settings.crosshair;const crossExtra=`<div class="crosshair-code">${cross.code?esc(cross.code):"No crosshair code added"}</div><div class="subtle">${esc(cross.description||"")}</div>${cross.code?'<div class="actions"><button class="btn" onclick="copyCrosshair()">COPY CROSSHAIR CODE</button><span class="feedback" id="crossFeedback"></span></div>':""}<div class="crosshair-preview"><span>+</span></div>`;
+ $("#settingsGrid").innerHTML=renderCard("Mouse & aim",data.settings.mouse)+renderCard("Video & display",data.settings.video)+renderCard("Crosshair",[],crossExtra)+renderCard("Gameplay / misc",data.settings.gameplay);
+ $("#gearGrid").innerHTML=data.gear.length?data.gear.map(([type,name,detail])=>`<div class="gear-item"><div class="type">${esc(type)}</div><strong>${esc(name)}</strong><small>${esc(detail||"")}</small></div>`).join(""):'<div class="empty">No peripherals added yet.</div>';
+ $("#pcGrid").innerHTML=renderCard("PC components",data.pc);
+ $("#competitiveText").textContent=p.competitiveBio||"";
+ $("#socialLinks").innerHTML=(data.links||[]).map(l=>`<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("");
+}
+function copyCrosshair(){navigator.clipboard.writeText(data.settings.crosshair.code).then(()=>$("#crossFeedback").textContent="Copied!").catch(()=>$("#crossFeedback").textContent="Could not copy");}
+function makeListEditor(id,items,kind){const el=document.getElementById(id);el.innerHTML=items.map((r,i)=>{let vals=kind==="gear"||kind==="pc"?r:[r[0],r[1]];return `<div class="edit-row" data-kind="${kind}" data-index="${i}"><input aria-label="Name" placeholder="${kind==="gear"?"Type":kind==="pc"?"Component":"Label"}" value="${esc(vals[0])}"><input aria-label="Value" placeholder="${kind==="gear"?"Product / model":kind==="pc"?"Model / specification":"Value"}" value="${esc(vals[1])}"><input aria-label="Extra detail" placeholder="Extra detail" value="${esc(vals[2]||"")}" ${kind==="gear"||kind==="pc"?"":"hidden"}><button type="button" data-remove="${kind}" data-index="${i}" aria-label="Remove">×</button></div>`}).join("")}
+function populateEditor(){
+ document.querySelectorAll("[data-profile]").forEach(el=>{let k=el.dataset.profile;el.value=k==="tags"?(data.profile.tags||[]).join(", "):(data.profile[k]||"")});
+ document.querySelectorAll("[data-crosshair]").forEach(el=>el.value=data.settings.crosshair[el.dataset.crosshair]||"");
+ makeListEditor("statsEditor",data.stats.map(x=>[x.label,x.value,x.note]),"stats");
+ makeListEditor("mouseEditor",data.settings.mouse,"mouse");makeListEditor("videoEditor",data.settings.video,"video");makeListEditor("gameplayEditor",data.settings.gameplay,"gameplay");
+ makeListEditor("gearEditor",data.gear,"gear");makeListEditor("pcEditor",data.pc,"pc");makeListEditor("linksEditor",data.links.map(x=>[x.label,x.url]),"links");
+}
+function readList(id,kind){return [...document.querySelectorAll(`#${id} .edit-row`)].map(row=>{let ins=[...row.querySelectorAll("input")].map(x=>x.value.trim());return kind==="gear"||kind==="pc"?ins:kind==="links"?ins.slice(0,2):ins.slice(0,3)}).filter(r=>r[0]||r[1])}
+function openEditor(){populateEditor();$("#editor").classList.toggle("open")}
+$("#toggleEditor").addEventListener("click",openEditor);
+document.querySelectorAll("[data-add]").forEach(btn=>btn.addEventListener("click",()=>{let kind=btn.dataset.add, map={stats:"statsEditor",mouse:"mouseEditor",video:"videoEditor",gameplay:"gameplayEditor",gear:"gearEditor",pc:"pcEditor",links:"linksEditor"}, el=$("#"+map[kind]);let row=document.createElement("div");row.className="edit-row";row.dataset.kind=kind;let count=(kind==="gear"||kind==="pc")?3:2;for(let i=0;i<count;i++){let input=document.createElement("input");input.placeholder=i===0?(kind==="gear"?"Type":kind==="pc"?"Component":"Label"):i===1?(kind==="gear"?"Product / model":kind==="pc"?"Model / specification":"Value"):"Extra detail";row.append(input)}let del=document.createElement("button");del.type="button";del.textContent="×";del.className="remove-row";del.addEventListener("click",()=>row.remove());row.append(del);el.append(row)}));
+document.addEventListener("click",e=>{let b=e.target.closest("[data-remove]");if(b)b.closest(".edit-row").remove()});
+$("#saveBtn").addEventListener("click",()=>{
+ document.querySelectorAll("[data-profile]").forEach(el=>{let k=el.dataset.profile;data.profile[k]=k==="tags"?el.value.split(",").map(x=>x.trim()).filter(Boolean):el.value.trim()});
+ document.querySelectorAll("[data-crosshair]").forEach(el=>data.settings.crosshair[el.dataset.crosshair]=el.value.trim());
+ data.stats=readList("statsEditor","stats").map(r=>({label:r[0],value:r[1],note:r[2]||""}));
+ data.settings.mouse=readList("mouseEditor","mouse");data.settings.video=readList("videoEditor","video");data.settings.gameplay=readList("gameplayEditor","gameplay");
+ data.gear=readList("gearEditor","gear");data.pc=readList("pcEditor","pc");data.links=readList("linksEditor","links").map(r=>({label:r[0],url:r[1]}));
+ localStorage.setItem("henrkProfileV2",JSON.stringify(data));render();$("#globalFeedback").textContent="Saved on this device ✓";
+});
+$("#resetBtn").addEventListener("click",()=>{if(!confirm("Resetar o perfil para os dados iniciais?"))return;data=structuredClone(DEFAULTS);localStorage.removeItem("henrkProfileV2");populateEditor();render();$("#globalFeedback").textContent="Defaults restored";});
+$("#exportBtn").addEventListener("click",()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="henrk-profile.json";a.click();URL.revokeObjectURL(a.href);$("#globalFeedback").textContent="JSON exported ✓";});
+$("#importBtn").addEventListener("click",()=>$("#importFile").click());
+$("#importFile").addEventListener("change",async e=>{let f=e.target.files[0];if(!f)return;try{let parsed=JSON.parse(await f.text());if(!parsed.profile||!parsed.settings||!Array.isArray(parsed.gear))throw Error("Invalid profile");data=parsed;localStorage.setItem("henrkProfileV2",JSON.stringify(data));render();populateEditor();$("#globalFeedback").textContent="Profile imported ✓";}catch(err){alert("Não foi possível importar. Verifique se é um JSON exportado deste site.")}e.target.value=""});
+$("#year").textContent=new Date().getFullYear();
+try{let saved=localStorage.getItem("henrkProfileV2");if(saved)data={...structuredClone(DEFAULTS),...JSON.parse(saved)}}catch(e){}
+render();
+</script>
+</body>
+</html>
